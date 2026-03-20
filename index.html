@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlayCraft Kids - 이미지 놀이 변환 앱</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <h1>PlayCraft Kids</h1>
+        <p>
+          사진/그림을 업로드하면 3D 페이퍼토이 도면과 색칠놀이 도안으로 바꿔주는
+          가족형 크리에이티브 앱
+        </p>
+      </header>
+
+      <main class="grid">
+        <section class="card controls">
+          <h2>1) 이미지 업로드</h2>
+          <label for="imageInput" class="file-label">이미지 선택</label>
+          <input id="imageInput" type="file" accept="image/*" />
+          <small>사진, 손그림, 스케치 업로드 가능</small>
+
+          <h2>2) 모드 선택</h2>
+          <div class="radio-group">
+            <label><input type="radio" name="mode" value="coloring" /> 컬러링북</label>
+            <label><input type="radio" name="mode" value="papertoy" checked /> 3D 페이퍼토이</label>
+          </div>
+
+          <h2>3) 난이도 선택</h2>
+          <select id="difficulty">
+            <option value="easy">쉬움 (큰 면, 적은 조각)</option>
+            <option value="medium">보통</option>
+            <option value="hard">어려움</option>
+          </select>
+
+          <h2>출력 옵션</h2>
+          <div class="checks">
+            <label><input id="fitA4" type="checkbox" checked /> A4/Letter 자동 맞춤</label>
+            <label><input id="inkSave" type="checkbox" /> 흑백 잉크 절약</label>
+            <label><input id="subjectPriority" type="checkbox" checked /> 배경 제거 후 윤곽선 검출 (피사체 우선)</label>
+          </div>
+          <label for="edgeSensitivity">
+            윤곽선 감도
+            <input id="edgeSensitivity" type="range" min="-50" max="50" step="1" value="0" />
+            <small id="edgeSensitivityLabel">기본</small>
+          </label>
+          <div class="checks">
+            <label>
+              <input id="curveEnhance" type="checkbox" checked /> 곡선 윤곽선 강화
+              강도
+              <input id="curveEnhanceStrength" type="range" min="0" max="100" step="1" value="65" />
+            </label>
+            <label><input id="shadowAsBg" type="checkbox" checked /> 그림자도 배경으로 인식</label>
+            <label>
+              <input id="transparentText" type="checkbox" checked /> 로고/상업글자/숫자 투명 처리
+              강도
+              <input id="transparentTextStrength" type="range" min="0" max="100" step="1" value="70" />
+            </label>
+          </div>
+
+          <button id="generateBtn" class="primary">생성하기</button>
+
+          <div class="download-row">
+            <button id="downloadPngBtn" disabled>PNG 다운로드</button>
+            <button id="downloadJpgBtn" disabled>JPEG 다운로드</button>
+            <button id="downloadPdfBtn" disabled>PDF 다운로드</button>
+          </div>
+        </section>
+
+        <section class="card preview">
+          <h2>미리보기</h2>
+          <canvas id="previewCanvas" width="900" height="1200"></canvas>
+          <p id="status">이미지를 업로드하고 생성하기를 누르세요.</p>
+          <div class="ar-box">
+            <h3>AR 미리보기 (베타)</h3>
+            <video id="arVideo" autoplay playsinline muted></video>
+            <canvas id="arOverlay" width="480" height="320"></canvas>
+            <div class="ar-actions">
+              <button id="startArBtn" type="button">AR 시작</button>
+              <button id="stopArBtn" type="button" disabled>AR 중지</button>
+            </div>
+            <div class="ar-controls">
+              <label>크기 <input id="arScale" type="range" min="0.2" max="1.6" step="0.05" value="0.7" /></label>
+              <label>X 위치 <input id="arX" type="range" min="-220" max="220" step="2" value="0" /></label>
+              <label>Y 위치 <input id="arY" type="range" min="-180" max="180" step="2" value="0" /></label>
+              <label>투명도 <input id="arOpacity" type="range" min="0.2" max="1" step="0.05" value="0.85" /></label>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="card value">
+        <h2>핵심 가치</h2>
+        <ul>
+          <li>5분 안에 만들 수 있는 종이놀이 결과물 제공</li>
+          <li>난이도별 색칠놀이 도안 자동 생성</li>
+          <li>디지털에서 끝나지 않는 실물 중심 놀이 경험</li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

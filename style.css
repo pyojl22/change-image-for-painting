@@ -1,0 +1,217 @@
+:root {
+  --bg: #f4f7ff;
+  --card: #ffffff;
+  --line: #dfe5f5;
+  --text: #1f2a44;
+  --muted: #5f6f95;
+  --primary: #4b7cfb;
+  --primary-hover: #3568ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #f8faff 0%, #eef3ff 100%);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.hero {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(30, 60, 140, 0.08);
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.controls h2,
+.preview h2,
+.value h2 {
+  margin: 10px 0 8px;
+  font-size: 1rem;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.preview input[type="range"],
+input[type="range"] {
+  width: 100%;
+}
+
+.file-label {
+  display: inline-block;
+  padding: 10px 12px;
+  border: 1px dashed #9fb4f9;
+  border-radius: 10px;
+  color: #2f57c7;
+  background: #f4f8ff;
+  cursor: pointer;
+}
+
+small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.radio-group,
+.checks {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+select,
+button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cfd8f4;
+  background: #fff;
+  font-size: 0.95rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.primary {
+  margin-top: 8px;
+  border: none;
+  color: #fff;
+  background: var(--primary);
+  font-weight: 600;
+}
+
+.primary:hover {
+  background: var(--primary-hover);
+}
+
+.download-row {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.preview canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid #e2e8fa;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ar-box {
+  margin-top: 12px;
+  border-top: 1px dashed #d4dcf6;
+  padding-top: 12px;
+}
+
+.ar-box h3 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+#arVideo,
+#arOverlay {
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid #dde5fb;
+  border-radius: 10px;
+  background: #0f1728;
+}
+
+#arOverlay {
+  margin-top: 8px;
+  background: #fff;
+}
+
+.ar-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ar-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ar-controls label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.ar-controls input {
+  width: 100%;
+}
+
+#status {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.value {
+  margin-top: 16px;
+}
+
+.value ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ar-controls {
+    grid-template-columns: 1fr;
+  }
+}
